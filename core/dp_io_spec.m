@@ -144,7 +144,7 @@ classdef dp_io_spec < handle
 
             for c = 1:numel(f)
 
-                status(c) = exist(io.(f{c}), 'file') == 2;
+                status(c) = isfile(io.(f{c})); 
 
                 if (status(c))
                     d = dir(io.(f{c}));

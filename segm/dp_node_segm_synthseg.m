@@ -41,10 +41,13 @@ classdef dp_node_segm_synthseg < dp_node_segm
             output.vol_fn       = dp.new_fn(input.op, input.nii_fn, '_vol', '.csv');
             output.op           = input.op;
 
-            output.tmp = obj.make_tmp();
+            output.tmp = obj.make_tmp(0);
         end
 
         function output = execute(obj, input, output)
+
+            % Create tmp at runtime (saves time)
+            msf_mkdir(output.tmp.bp);
 
             % Remove the resampled fn (ensures it is created anew)
             msf_delete(output.resampled_fn)

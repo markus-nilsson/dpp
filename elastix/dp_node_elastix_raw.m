@@ -39,7 +39,7 @@ classdef dp_node_elastix_raw < dp_node
             output.target_fn = input.target_fn;
 
             % add a temporary path
-            output.tmp = obj.make_tmp(); 
+            output.tmp = obj.make_tmp(0); 
             
         end
 
@@ -51,6 +51,9 @@ classdef dp_node_elastix_raw < dp_node
             if ~isfield(input, 't0_fn'), input.t0_fn = ''; end
             if ~isfield(input, 'nii_mask_fn'), input.nii_mask_fn = ''; end
             if ~isfield(input, 'target_mask_fn'), input.target_mask_fn = ''; end
+
+            % Create temporary folder (here to save time)
+            msf_mkdir(output.tmp.bp);
             
             % Run registration
             [res_fn, tp_fn] = elastix_run_elastix(...
