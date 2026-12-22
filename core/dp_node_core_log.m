@@ -47,11 +47,10 @@ classdef dp_node_core_log < dp_node_core_opt & handle
 
             % Stop all formatting (which takes time) of logs that will
             % not be displayed
-            if (obj.opt.do_log_early_stop) && (obj.opt.verbose < log_level)
+            if (obj.get_opt('do_log_early_stop')) && (obj.get_opt('verbose') < log_level)
                 return;
             end
             
-
             if (numel(varargin) < 2), varargin{2} = ''; end
             if (numel(varargin) < 3), varargin{3} = ''; end
 

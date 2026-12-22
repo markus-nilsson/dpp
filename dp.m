@@ -24,7 +24,11 @@ classdef dp % data processor
             if (nargin < 3), suffix = ''; end
             if (nargin < 4), ext = ''; end
 
-            [~, name, ext_this] = msf_fileparts(fn);
+            [loc, name, ext_this] = msf_fileparts(fn);
+
+            if (isempty(op))
+                op = loc;
+            end
 
             if (isempty(ext))
                 ext = ext_this; 

@@ -74,6 +74,47 @@ classdef dp_node_core_opt < ...
             obj.opt_runtime.c_level = obj.opt_runtime.c_level - 1;
         end
 
+        function v = get_opt(obj, f)
+            % f - options fieldname
+
+            % faster alternative, does not merge without needing it
+            function [v,q] = get_field(o)
+                if (~isstruct(o) || ~isfield(o,f))
+                    v = [];
+                    q = 0;
+                    return;
+                end
+
+                v = o.(f);
+                q = 1;
+
+            end
+
+            q = 0;
+
+            if (q == 0)
+                [v,q] = get_field(obj.opt_runtime);
+            end
+    
+            if (q == 0) && (~isempty(obj.mode))
+                [v,q] = get_field();
+            end
+
+            if (q == 0)
+                [v,q] = get_field(obj.opt_node);
+            end
+
+            if (q == 0)
+                error('Option %s not found', f);
+            end
+
+            if strcmp(f, 'id_filter')
+                if (isequal(v, [])), v = {}; end
+                if (~iscell(v)), v = {v}; end
+            end
+
+        end
+
         function opt = get.opt(obj)
 
             % start with runtime opts
